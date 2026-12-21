@@ -152,18 +152,18 @@ td{margin-top:8px}td::before{content:attr(data-l) ": ";color:var(--sokin)}}
 
 <section class="band aloqa" id="aloqa"><div class="ich"><div><h2>Biznesingiz haqida yozing</h2>
 <p>Nima bilan shug‘ullanishingiz va qaysi ish ko‘p vaqt olishini ikki gapda yozsangiz yetadi. Sayt yoki bot kerak-kerakmasligini ochiq aytaman.</p></div>
-<dl><div><dt>Ism</dt><dd id="ism"></dd></div><div><dt>Telegram</dt><dd id="tg"></dd></div><div><dt>Telefon</dt><dd id="tel"></dd></div></dl></div></section>
+<dl><div><dt>Ism</dt><dd id="ism"></dd></div><div><dt>Telegram</dt><dd id="tg"></dd></div><div><dt>Telefon</dt><dd id="tel"></dd></div><div><dt>Instagram</dt><dd id="ig"></dd></div></dl></div></section>
 </main>
 <footer><div class="ich"><img src="rasm/logo-tungi.svg" alt="11PM" width="109" height="34"><span>Bizneslar uchun veb-sayt va Telegram bot</span></div></footer>
 
 <script src="sozlama.js"></script>
 <script>{
 const A=window.ALOQA||{},$=i=>document.getElementById(i);
-const tg=(A.telegram||'').replace(/^@/,''),tel=A.telefon||'';
+const tg=(A.telegram||'').replace(/^@/,''),tel=A.telefon||'',ig=(A.instagram||'').replace(/^@/,'');
 $('ism').textContent=A.ism||'11PM';
 const havola=(id,matn,url)=>{if(!matn){$(id).textContent='tez orada';$(id).className='bosh-joy';return}
 const a=document.createElement('a');a.href=url;a.textContent=matn;$(id).append(a)};
-havola('tg',tg&&'@'+tg,'https://t.me/'+tg);havola('tel',tel,'tel:'+tel.replace(/[^+\d]/g,''));
+havola('tg',tg&&'@'+tg,'https://t.me/'+tg);havola('tel',tel,'tel:'+tel.replace(/[^+\d]/g,''));havola('ig',ig&&'@'+ig,'https://www.instagram.com/'+ig+'/');
 if(tg)for(const a of document.querySelectorAll('[data-tg]'))a.href='https://t.me/'+tg;
 // Qadamlar: soat mili 8, 9, 10 va nihoyat 11 ga keladi
 [...$('qadam').children].forEach((li,i)=>{const u=(240+i*30)*Math.PI/180,x=50+29*Math.sin(u),y=50-29*Math.cos(u),n=i===3;
