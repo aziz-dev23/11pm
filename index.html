@@ -57,6 +57,7 @@ tbody th{font-size:19px;line-height:1.35;width:26%;font-weight:600}
 .ish ul{margin-top:18px;display:grid;gap:8px}.ish li{padding-left:24px;position:relative}
 .ish li::before{content:"";position:absolute;left:2px;top:.42em;width:5px;height:.8em;background:#c3c4c9;clip-path:polygon(0 0,100% 20%,100% 85%,50% 100%,0 85%)}
 .ish h3{font-size:27px}.ish p{margin-top:10px}
+.ish--ters{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .sahna{display:block;background:linear-gradient(160deg,#34363b,#1c1d21 70%);border-radius:8px;padding:clamp(20px,3.5vw,44px) clamp(20px,3.5vw,44px) 0;overflow:hidden}
 .sahna img{display:block;width:100%;height:auto;border-radius:8px 8px 0 0}
 .juft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,84px)}
@@ -130,10 +131,13 @@ td{margin-top:8px}td::before{content:attr(data-l) ": ";color:var(--sokin)}}
 </tbody></table></div></section>
 
 <section class="band ishlar" id="ishlar"><div class="ich"><h2>Ishlar</h2>
-<p class="eslat">Quyidagi uchta tizim ishlaydigan namuna loyihalar. Ulardagi ismlar, narxlar va raqamlar o‘ylab topilgan. Suhbatda jonli ko‘rsataman.</p>
+<p class="eslat">Quyidagi to‘rtta tizim ishlaydigan namuna loyihalar. Ulardagi ismlar, narxlar va raqamlar o‘ylab topilgan. Suhbatda jonli ko‘rsataman.</p>
 <article class="ish"><div><h3>Taqsim</h3><p>Ulgurji distribyutor uchun boshqaruv platformasi: buyurtmadan qarz undirishgacha.</p>
 <ul><li>Savdo, foyda va qarzlar bitta ekranda</li><li>Agent va yetkazuvchi uchun telefon sahifalari</li><li>Do‘konlar uchun Telegram bot</li><li>O‘zbek va rus tillari</li></ul></div>
 <a class="sahna" href="rasm/taqsim.jpg"><img src="rasm/taqsim.jpg" width="2040" height="1350" loading="lazy" alt="Taqsim direktor sahifasi: oylik savdo, foyda, qarzlar va grafiklar"></a></article>
+<article class="ish ish--ters"><a class="sahna" href="rasm/kafe.jpg"><img src="rasm/kafe.jpg" width="2040" height="1275" loading="lazy" alt="Kafe sayti: milliy taomlar menyusi, onlayn buyurtma va stol bron"></a>
+<div><h3>Kafe menyusi va buyurtma</h3><p>Milliy taomlar kafesi uchun sayt: mijoz menyudan taom tanlab buyurtma beradi yoki stol bron qiladi. Har bir so‘rov kafe egasiga Telegram orqali boradi.</p>
+<ul><li>Menyu, narxlar va savatcha</li><li>Yetkazib berish yoki olib ketish</li><li>Stol bron qilish</li><li>Ega paneli va Telegram xabar</li></ul></div></article>
 <div class="juft">
 <article class="ish"><a class="sahna" href="rasm/barbershop.jpg"><img src="rasm/barbershop.jpg" width="1000" height="1400" loading="lazy" alt="Barbershop sayti: kun va bo‘sh vaqtni tanlash"></a>
 <h3>Barbershop navbati</h3><p>Mijoz xizmat, usta va vaqtni tanlab yoziladi. Band vaqtlar ko‘rinmaydi, bir vaqtga ikki kishi yozila olmaydi.</p></article>
