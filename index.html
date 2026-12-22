@@ -62,7 +62,8 @@ tbody th{font-size:19px;line-height:1.35;width:26%;font-weight:600}
 .sahna img{display:block;width:100%;height:auto;border-radius:8px 8px 0 0}
 .juft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,84px)}
 .juft .sahna{height:420px}.juft .sahna img{width:min(290px,100%);margin:auto;border-radius:20px 20px 0 0}
-.juft .ish{display:block;margin:0}.juft h3{margin-top:26px}
+.juft .ish{display:block;margin:0}
+.juft .sahna--toliq{padding:0;display:flex;align-items:center}.juft .sahna--toliq img{width:100%;height:100%;object-fit:contain;border-radius:0}.juft h3{margin-top:26px}
 .yana{margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid #44464c;max-width:none}
 
 .qadam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px}
@@ -80,7 +81,7 @@ footer{background:var(--qora);color:#c3c4c9;padding:28px max(5vw,20px)}footer .i
 @media(max-width:700px){.kirish,.tun .ich{grid-template-columns:1fr}.kirish{min-height:0;padding:16px 0 56px}
 .bosh{background:radial-gradient(90% 46% at 50% 70%,#3d3f45,#1a1b1e 62%,transparent 100%),var(--qora)}.belgi img{width:min(290px,78%)}.belgi{gap:24px}.belgi figcaption{letter-spacing:.2em;margin-right:-.2em}
 .tun .ich>div{order:-1;padding-top:56px}.tel{margin-top:8px}}
-@media(max-width:640px){nav ul li:not(:last-child){display:none}.juft{grid-template-columns:1fr}
+@media(max-width:640px){.juft .sahna--toliq{height:auto}.juft .sahna--toliq img{height:auto}nav ul li:not(:last-child){display:none}.juft{grid-template-columns:1fr}
 thead{display:none}tr{display:block;padding:18px 0;border-bottom:1px solid #c6c7cc}tbody th,td{display:block;width:auto;border:0;padding:0}
 td{margin-top:8px}td::before{content:attr(data-l) ": ";color:var(--sokin)}}
 @media(max-width:460px){.qadam{grid-template-columns:1fr}}
@@ -139,7 +140,7 @@ td{margin-top:8px}td::before{content:attr(data-l) ": ";color:var(--sokin)}}
 <div><h3>Kafe menyusi va buyurtma</h3><p>Milliy taomlar kafesi uchun sayt: mijoz menyudan taom tanlab buyurtma beradi yoki stol bron qiladi. Har bir so‘rov kafe egasiga Telegram orqali boradi.</p>
 <ul><li>Menyu, narxlar va savatcha</li><li>Yetkazib berish yoki olib ketish</li><li>Stol bron qilish</li><li>Ega paneli va Telegram xabar</li></ul></div></article>
 <div class="juft">
-<article class="ish"><a class="sahna" href="rasm/barbershop.jpg"><img src="rasm/barbershop.jpg" width="1000" height="1400" loading="lazy" alt="Barbershop sayti: kun va bo‘sh vaqtni tanlash"></a>
+<article class="ish"><a class="sahna sahna--toliq" href="rasm/barbershop-navbat.png"><img src="rasm/barbershop-navbat.png" width="1400" height="1000" loading="lazy" alt="Barbershop sayti: mijoz telefonda vaqt tanlaydi, ega panelida yangi navbat haqida xabar chiqadi"></a>
 <h3>Barbershop navbati</h3><p>Mijoz xizmat, usta va vaqtni tanlab yoziladi. Band vaqtlar ko‘rinmaydi, bir vaqtga ikki kishi yozila olmaydi.</p></article>
 <article class="ish"><a class="sahna" href="rasm/sex.jpg"><img src="rasm/sex.jpg" width="780" height="1300" loading="lazy" alt="Shirinlik sexi tizimi: kunlik kirim, kassa va kuryerlar qarzi"></a>
 <h3>Shirinlik sexi hisobi</h3><p>Kirim, kuryerlar qarzi, retsept va xom ashyo sarfi. Ega, admin va kuryer uchun alohida sahifalar.</p></article></div>
