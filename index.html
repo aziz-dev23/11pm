@@ -56,6 +56,7 @@ tbody th{font-size:19px;line-height:1.35;width:26%;font-weight:600}
 .ish{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,84px)}
 .ish ul{margin-top:18px;display:grid;gap:8px}.ish li{padding-left:24px;position:relative}
 .ish li::before{content:"";position:absolute;left:2px;top:.42em;width:5px;height:.8em;background:#c3c4c9;clip-path:polygon(0 0,100% 20%,100% 85%,50% 100%,0 85%)}
+.ochish{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:26px}.jonli{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:1px solid #8f9097;border-radius:4px;font-weight:600;text-decoration:none}.jonli:hover{background:#f1f1f3;border-color:#f1f1f3;color:var(--qora)}.yon{display:inline-flex;align-items:center;min-height:48px}
 .ish h3{font-size:27px}.ish p{margin-top:10px}
 .ish--ters{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .sahna{display:block;background:linear-gradient(160deg,#34363b,#1c1d21 70%);border-radius:8px;padding:clamp(20px,3.5vw,44px) clamp(20px,3.5vw,44px) 0;overflow:hidden}
@@ -133,16 +134,18 @@ td{margin-top:8px}td::before{content:attr(data-l) ": ";color:var(--sokin)}}
 </tbody></table></div></section>
 
 <section class="band ishlar" id="ishlar"><div class="ich"><h2>Ishlar</h2>
-<p class="eslat">Quyidagi oltita tizim ishlaydigan namuna loyihalar. Ulardagi ismlar, narxlar va raqamlar o‘ylab topilgan. Suhbatda jonli ko‘rsataman.</p>
+<p class="eslat">Quyidagi oltita tizim ishlaydigan namuna loyihalar. Ulardagi ismlar, narxlar va raqamlar o‘ylab topilgan. Mebel va tikuv sexi tizimini shu yerda ochib ko‘rasiz, qolganlarini suhbatda jonli ko‘rsataman.</p>
 <article class="ish"><div><h3>Taqsim</h3><p>Ulgurji distribyutor uchun boshqaruv platformasi: buyurtmadan qarz undirishgacha.</p>
 <ul><li>Savdo, foyda va qarzlar bitta ekranda</li><li>Agent va yetkazuvchi uchun telefon sahifalari</li><li>Do‘konlar uchun Telegram bot</li><li>O‘zbek va rus tillari</li></ul></div>
 <a class="sahna sahna--toliq" href="rasm/taqsim-ekotizim.png"><img src="rasm/taqsim-ekotizim.png" width="1400" height="900" loading="lazy" alt="Taqsim: agent telefoni, direktor paneli va do‘konning Telegram boti bitta tizimda"></a></article>
-<article class="ish ish--ters"><a class="sahna sahna--toliq" href="rasm/mebel-tizim.webp"><img src="rasm/mebel-tizim.webp" width="1400" height="900" loading="lazy" alt="Mebel sexi tizimi: kuxnya mijoz oldida telefonda yig‘iladi, sex egasi kassa va zakazlarni, usta esa detal chizmasini ko‘radi"></a>
+<article class="ish ish--ters"><a class="sahna sahna--toliq" href="mebel/"><img src="rasm/mebel-tizim.webp" width="1400" height="900" loading="lazy" alt="Mebel sexi tizimi: kuxnya mijoz oldida telefonda yig‘iladi, sex egasi kassa va zakazlarni, usta esa detal chizmasini ko‘radi"></a>
 <div><h3>Mebel sexi tizimi</h3><p>Kuxnya yoki shkaf mijoz oldida telefonda yig‘iladi, narxi darrov chiqadi. Shu zakazning o‘zidan raskroy va usta uchun chizma tayyor bo‘ladi.</p>
-<ul><li>Zamer va uch xil narxdagi smeta</li><li>Zakazlarni birga kesib, list tejash</li><li>Sklad, kassa va qarzlar</li><li>Har usta o‘z ishi va pulini ko‘radi</li></ul></div></article>
+<ul><li>Zamer va uch xil narxdagi smeta</li><li>Zakazlarni birga kesib, list tejash</li><li>Sklad, kassa va qarzlar</li><li>Har usta o‘z ishi va pulini ko‘radi</li></ul>
+<div class="ochish"><a class="jonli" href="mebel/">Jonli ochib ko‘rish</a></div></div></article>
 <article class="ish"><div><h3>Tikuv sexi tizimi</h3><p>Buyurtmachi saytda kiyim va sonini tanlaydi, narxini ko‘rib so‘rov qoldiradi. Sex egasi buyurtma qaysi bosqichda turganini, tikuvchi bugun qancha ishlaganini ko‘radi.</p>
-<ul><li>Mijozlar bazasi (CRM) va narx hisobi</li><li>Bichuv, tikuv va OTK nazorati</li><li>Ish haqi donasiga qarab hisoblanadi</li><li>O‘zbek va rus tillari</li></ul></div>
-<a class="sahna sahna--toliq" href="rasm/tikuv-tizim.webp"><img src="rasm/tikuv-tizim.webp" width="1400" height="900" loading="lazy" alt="Tikuv sexi tizimi: buyurtmachi saytda kiyim tanlaydi, sex egasi buyurtmalarni, tikuvchi esa bugungi ishi va pulini ko‘radi"></a></article>
+<ul><li>Mijozlar bazasi (CRM) va narx hisobi</li><li>Bichuv, tikuv va OTK nazorati</li><li>Ish haqi donasiga qarab hisoblanadi</li><li>O‘zbek va rus tillari</li></ul>
+<div class="ochish"><a class="jonli" href="tikuv/">Jonli ochib ko‘rish</a><a class="yon" href="tikuv/buyurtma/">Buyurtmachi sahifasi</a></div></div>
+<a class="sahna sahna--toliq" href="tikuv/"><img src="rasm/tikuv-tizim.webp" width="1400" height="900" loading="lazy" alt="Tikuv sexi tizimi: buyurtmachi saytda kiyim tanlaydi, sex egasi buyurtmalarni, tikuvchi esa bugungi ishi va pulini ko‘radi"></a></article>
 <article class="ish ish--ters"><a class="sahna sahna--toliq" href="rasm/kafe-yol.png"><img src="rasm/kafe-yol.png" width="1400" height="900" loading="lazy" alt="Kafe sayti: mijoz menyudan tanlaydi, buyurtma beradi, kafe egasi uni Telegramda oladi"></a>
 <div><h3>Kafe menyusi va buyurtma</h3><p>Milliy taomlar kafesi uchun sayt: mijoz menyudan taom tanlab buyurtma beradi yoki stol bron qiladi. Har bir so‘rov kafe egasiga Telegram orqali boradi.</p>
 <ul><li>Menyu, narxlar va savatcha</li><li>Yetkazib berish yoki olib ketish</li><li>Stol bron qilish</li><li>Ega paneli va Telegram xabar</li></ul></div></article>

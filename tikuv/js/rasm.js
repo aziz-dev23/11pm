@@ -1,0 +1,37 @@
+/* Kiyim rasmlari: rang — vektor shakl, ustidan mato soyasi (surat/k-*.webp, vositalar/surat/kiyim.js da chizilgan) hard-light bilan tushadi.
+   Begona rasm yo'q. Kiyim.svg('hudi', 'qora') */
+'use strict';
+const SURAT = /\/buyurtma\//.test(location.pathname) ? '../surat/' : 'surat/';
+const Kiyim = (() => {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), aral = (h, g, k) => { const a = rgb(h), b = rgb(g); return '#' + a.map((x, i) => Math.round(x + (b[i] - x) * k).toString(16).padStart(2, '0')).join(''); };
+  const yorug = h => { const [r, g, b] = rgb(h); return (r * 299 + g * 587 + b * 114) / 1000; };
+  const kz = d => d.replace(/([MLQHV])([^MLQHVZ]*)/g, (_, c, s) => { const n = s.trim().split(/[ ,]+/).filter(Boolean).map(Number); if (c === 'H') return 'H' + n.map(x => 240 - x).join(' '); if (c === 'V') return 'V' + n.join(' '); return c + n.map((x, i) => i % 2 ? x : 240 - x).join(' '); });
+  const FUT = 'M84 38L52 50Q44 53 39 61L14 104L46 124L62 102L62 206Q62 210 66 210L174 210Q178 210 178 206L178 102L194 124L226 104L201 61Q196 53 188 50L156 38Q120 47 84 38Z', UZ = 'M86 40L56 50Q46 54 42 66L12 193L41 201L64 108V213Q64 217 68 217H172Q176 217 176 213V108L199 201L228 193L198 66Q194 54 184 50L154 40Q120 48 86 40Z', YQ1 = 'M85 35L120 60L103 80L78 47Z';
+  const SH = { // rang tushadigan shakllar; [yo'l, eni] — chiziq
+    futbolka: [FUT], polo: [FUT, YQ1, kz(YQ1)], svitshot: [UZ], hudi: [UZ, 'M79 47Q72 8 120 6Q168 8 161 47Q149 76 120 80Q91 76 79 47Z'], shim: ['M74 24H166V42L179 199L175 214H142L139.500 199L121 97H119L100.500 199L98 214H65L61 199L74 42Z'], jilet: ['M90 32L68 40Q61 44 61 56Q63 86 52 102L52 204Q52 208 56 208H184Q188 208 188 204L188 102Q177 86 179 56Q179 44 172 40L150 32Q120 44 90 32Z'],
+    xalat: ['M88 30L58 42Q48 46 45 58L27 151L53 158L64 104L58 220Q58 224 62 224H178Q182 224 182 220L176 104L187 158L213 151L195 58Q192 46 182 42L152 30Q120 44 88 30Z'], fartuk: ['M92 44H148L156 98Q184 102 186 114V212Q186 216 182 216H58Q54 216 54 212V114Q56 102 84 98Z', ['M94 46Q92 8 120 8Q148 8 146 46', 7], ['M57 112Q38 112 24 127', 6.5], [kz('M57 112Q38 112 24 127'), 6.5]], koylak: [UZ, YQ1, kz(YQ1)], sumka: ['M56 84H184L179 210Q179 214 175 214H65Q61 214 61 210Z', ['M88 100V60Q88 28 120 28Q152 28 152 60V100', 9]]
+  };
+  const tug = (x, y, c, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - 1}" cy="${y}" r=".7" fill="#0008"/><circle cx="${x + 1}" cy="${y}" r=".7" fill="#0008"/>`;
+  function qism(tur, c) {
+    const t = SH[tur] ? tur : 'futbolka', b = SH[t].map(d => Array.isArray(d) ? `<path d="${d[0]}" fill="none" stroke="${c}" stroke-width="${d[1]}" stroke-linecap="round"/>` : `<path d="${d}" fill="${c}"/>`).join(''), tc = yorug(c) > 150 ? aral(c, '#14284F', 0.35) : aral(c, '#FFFFFF', 0.72);
+    const len = t === 'jilet' ? ['M75 37L90 32.500V208H75Z', 'M165 37L150 32.500V208H165Z', 'M52 148H188V163H52Z'].map(d => `<path d="${d}" fill="#E6EBF2"/>`).join('') : '', ust = { polo: [[120, 71], [120, 85], [120, 99]], xalat: [[128, 108], [128, 136], [128, 164], [128, 192]], koylak: [[124, 86], [124, 112], [124, 138], [124, 164], [124, 190]] }[t];
+    return `<g style="isolation:isolate">${b}${len}<image href="${SURAT}k-${t}.webp" width="240" height="240" style="mix-blend-mode:hard-light"/></g>${ust ? ust.map(p => tug(p[0], p[1], tc, 3)).join('') : ''}`;
+  }
+  const hex = r => (Matn.N.rang[r] || Matn.N.rang.kul)[2];
+  const svg = (tur, rang, sinf) => `<svg class="kiy ${sinf || ''}" viewBox="0 0 240 240" aria-hidden="true">${qism(tur, rang[0] === '#' ? rang : hex(rang))}</svg>`;
+  // Bir necha rangli buyurtma: oldinda birinchisi, orqasida qolganlari
+  function guruh(tur, ranglar, sinf) {
+    const a = ranglar.slice(0, 3), n = a.length; if (n < 2) return svg(tur, a[0] || 'kul', sinf); const k = n === 2 ? [[0, 14, 0.86], [52, 0, 0.8]] : [[42, 26, 0.84], [0, 0, 0.74], [96, 0, 0.74]];
+    return `<svg class="kiy keng ${sinf || ''}" viewBox="0 0 ${n === 2 ? 246 : 282} 230" aria-hidden="true">${a.map((r, i) => `<g transform="translate(${k[i][0]} ${k[i][1]}) scale(${k[i][2]})">${qism(tur, hex(r))}</g>`).reverse().join('')}</svg>`;
+  }
+  const odat = { xalat: 'oq', jilet: 'toq', fartuk: 'jigar', shim: 'kul', svitshot: 'bej', polo: 'moviy', koylak: 'oq', sumka: 'bej' }, tabiiy = t => odat[t] || 'kok'; // model sahifasida kiyimning odatdagi rangi
+  return { svg, guruh, hex, yorug, aral, tabiiy };
+})();
+const belgi = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const B_ = {
+  bong: belgi('M6 9a6 6 0 0 1 12 0c0 6 2 7.500 2 7.500H4S6 15 6 9zM10 20a2.200 2.200 0 0 0 4 0'), orq: belgi('M14.500 5.500L8 12l6.500 6.500'), ulash: belgi('M17 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM7 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM17 21a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9.200 10.800l5.600-4M9.200 13.200l5.600 4'), qaychi: belgi('M7 9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM7 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 8l11 9M9 16L20 7'), igna: belgi('M20 4L8 16M20 4c1.200 1.200.300 2.800-.900 4L8 18.500 4 20l1.500-4L16 5c1.200-1.200 2.800-2.200 4-1zM17.500 6.500L16 8'), quti: belgi('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4'), izla: belgi('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500'), til: belgi('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'),
+  bugun: belgi('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13'), crm: belgi('M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 4.4a3.5 3.5 0 0 1 0 6.4M17.5 14.4c2.2.7 3.5 2.800 3.500 5.600'), topish: belgi('M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6'),
+  sex: belgi('M8 4L3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3c-.8 1.700-2.200 2.500-4 2.500S8.800 5.700 8 4z'), yozuv: belgi('M4 7h11M4 12h7M4 17h5M13 19l1-4 6.500-6.500 3 3L17 18z'), otk: belgi('M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5'), model: belgi('M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'), ombor: belgi('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'),
+  odam: belgi('M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.400 3.400-7 8-7s8 2.600 8 7'), pul: belgi('M3 7h18v11H3zM3 11h18M15 15h3'), pulim: belgi('M3 7h18v11H3zM3 11h18M15 15h3'), tartib: belgi('M9 6h11M9 12h11M9 18h11M3.500 6l1 1 2-2M3.500 12l1 1 2-2M3.500 18l1 1 2-2'), soz: belgi('M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4'), yana: belgi('M4 7h16M4 12h16M4 17h16'),
+  qong: belgi('M6 3h4l2 5-2.500 1.500a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z'), tg: belgi('M21 4L3 11l5.500 2L10.500 19l3-3.500L18 19z'), ong: belgi('M9 5l7 7-7 7'), qosh: belgi('M12 5v14M5 12h14'), qr: belgi('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2'), soat: belgi('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'), kirim: belgi('M12 4v14M6 12l6 6 6-6'), chiqim: belgi('M12 20V6M6 12l6-6 6 6'), chop: belgi('M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z'), havola: belgi('M10 14a4 4 0 0 0 6 .500l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.500l-3 3a4 4 0 0 0 5.700 5.700L12 17'), rasm: belgi('M4 6h16v13H4zM4 16l5-5 4 4 3-3 4 4M15 9.500h.01'), qayta: belgi('M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5')
+};
